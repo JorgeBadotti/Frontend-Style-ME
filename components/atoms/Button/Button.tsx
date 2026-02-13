@@ -9,6 +9,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   icon?: string; // Material Symbols icon name
   iconPosition?: 'left' | 'right';
   className?: string;
+  'aria-label'?: string;
 }
 
 const Button: React.FC<ButtonProps> = ({
