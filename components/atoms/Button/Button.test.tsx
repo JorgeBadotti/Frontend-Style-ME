@@ -34,4 +34,22 @@ describe('Button Component', () => {
     const button = container.querySelector('button');
     expect(button).toBeInTheDocument();
   });
+
+  it('renders loading spinner when isLoading is true', () => {
+    render(<Button isLoading>Submit</Button>);
+    expect(screen.getByText('progress_activity')).toBeInTheDocument();
+    expect(screen.queryByText('Submit')).not.toBeInTheDocument();
+  });
+
+  it('is disabled when isLoading is true', () => {
+    const { container } = render(<Button isLoading>Submit</Button>);
+    const button = container.querySelector('button');
+    expect(button).toBeDisabled();
+  });
+
+  it('has aria-busy="true" when isLoading is true', () => {
+    const { container } = render(<Button isLoading>Submit</Button>);
+    const button = container.querySelector('button');
+    expect(button).toHaveAttribute('aria-busy', 'true');
+  });
 });
