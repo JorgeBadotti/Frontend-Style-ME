@@ -124,6 +124,7 @@ export const LookDetailScreen: React.FC<LookDetailScreenProps> = () => { // Chan
           <div className={styles.actionButtonsContainer}>
             <div className={styles.feedbackButtons}>
               <Button
+                aria-label="Dislike look"
                 variant="secondary"
                 className={styles.feedbackButton}
                 onClick={() => handleLookAction('dislike')}
@@ -131,6 +132,7 @@ export const LookDetailScreen: React.FC<LookDetailScreenProps> = () => { // Chan
                 <Icon name="thumb_down" size="md" />
               </Button>
               <Button
+                aria-label="Like look"
                 variant="secondary"
                 className={styles.feedbackButton}
                 onClick={() => handleLookAction('like')}
