@@ -113,12 +113,14 @@ const LookDetailScreen: React.FC<LookDetailScreenProps> = () => {
               <button
                 className="w-12 h-12 rounded-full border border-slate-100 dark:border-slate-700 flex items-center justify-center text-primary dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-all"
                 onClick={() => handleLookAction('dislike')}
+                aria-label="Dislike look"
               >
                 <span className="material-symbols-outlined text-xl">thumb_down</span>
               </button>
               <button
                 className="w-12 h-12 rounded-full border border-slate-100 dark:border-slate-700 flex items-center justify-center text-primary dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-all"
                 onClick={() => handleLookAction('like')}
+                aria-label="Like look"
               >
                 <span className="material-symbols-outlined text-xl">favorite</span>
               </button>
