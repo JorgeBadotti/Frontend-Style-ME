@@ -3,12 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import { RoutePath } from '../constants';
 import { UserProfile, Gender } from '../types';
 import styles from './ProfileScreen.module.css';
-import Icon from '../atoms/Icon/Icon';
-import TextElement from '../atoms/TextElement/TextElement';
-import Input from '../atoms/Input/Input';
-import Button from '../atoms/Button/Button';
-import GenUIImage from '../atoms/Image/Image';
-import SocialButton from '../molecules/SocialButton/SocialButton';
+import Icon from './atoms/Icon/Icon';
+import TextElement from './atoms/TextElement/TextElement';
+import Input from './atoms/Input/Input';
+import Button from './atoms/Button/Button';
+import GenUIImage from './atoms/Image/Image';
+import SocialButton from './molecules/SocialButton/SocialButton';
 
 interface ProfileScreenProps {
   // onLogout: () => void; // Passed from App.tsx via Layout for consistency
@@ -83,7 +83,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = () => {
             ) : (
               <Icon name="person" size="xl" className={styles.defaultAvatarIcon} />
             )}
-            <Button variant="iconOnly" className={styles.editAvatarButton} onClick={handleEditAvatar}>
+            <Button variant="iconOnly" aria-label="Edit avatar" className={styles.editAvatarButton} onClick={handleEditAvatar}>
               <Icon name="edit" size="xs" />
             </Button>
           </div>
@@ -93,7 +93,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = () => {
           <div className={styles.gridInputs}>
             <Input
               label="Height"
-              placeholder="5'8\""
+              placeholder={'5\'8"'}
               type="text"
               id="height"
               value={profile.height}
