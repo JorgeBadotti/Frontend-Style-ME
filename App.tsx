@@ -35,16 +35,16 @@ const App: React.FC = () => {
           <Route path={RoutePath.Welcome} element={<WelcomeScreen />} />
           <Route path={RoutePath.Login} element={<LoginScreen onLogin={handleLogin} />} />
           {/* Protected Routes (simple client-side protection for demo) */}
-          <Route path={RoutePath.Home} element={isAuthenticated ? <MyMomentsScreen /> : <LoginScreen onLogin={handleLogin} />} />
-          <Route path={RoutePath.Closet} element={isAuthenticated ? <ClosetScreen /> : <LoginScreen onLogin={handleLogin} />} />
-          <Route path={RoutePath.WardrobeGrid} element={isAuthenticated ? <WardrobeGridScreen /> : <LoginScreen onLogin={handleLogin} />} />
+          <Route path={RoutePath.Home} element={<MyMomentsScreen />} />
+          <Route path={RoutePath.Closet} element={<ClosetScreen />} />
+          <Route path={RoutePath.WardrobeGrid} element={<WardrobeGridScreen />} />
           <Route path={RoutePath.ItemCapture} element={isAuthenticated ? <ItemCaptureScreen /> : <LoginScreen onLogin={handleLogin} />} />
           <Route path={RoutePath.QRScanner} element={isAuthenticated ? <QRScannerScreen /> : <LoginScreen onLogin={handleLogin} />} />
           <Route path={RoutePath.BodyPhotoCapture} element={isAuthenticated ? <BodyPhotoCaptureScreen /> : <LoginScreen onLogin={handleLogin} />} />
           <Route path={RoutePath.Profile} element={isAuthenticated ? <ProfileScreen /> : <LoginScreen onLogin={handleLogin} />} />
-          <Route path={RoutePath.Bag} element={isAuthenticated ? <ShoppingBagScreen /> : <LoginScreen onLogin={handleLogin} />} />
-          <Route path={RoutePath.LookDetail} element={isAuthenticated ? <LookDetailScreen /> : <LoginScreen onLogin={handleLogin} />} />
-          <Route path={RoutePath.ItemDetail} element={isAuthenticated ? <ItemDetailSheet /> : <LoginScreen onLogin={handleLogin} />} />
+          <Route path={RoutePath.Bag} element={<ShoppingBagScreen isAuthenticated={isAuthenticated} />} />
+          <Route path={RoutePath.LookDetail} element={<LookDetailScreen isAuthenticated={isAuthenticated} />} />
+          <Route path={RoutePath.ItemDetail} element={<ItemDetailSheet />} />
 
           {/* Redirect to welcome if no route matches */}
           <Route path="*" element={<WelcomeScreen />} />

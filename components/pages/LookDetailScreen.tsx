@@ -10,9 +10,10 @@ import GenUIImage from '../atoms/Image/Image';
 
 interface LookDetailScreenProps {
   // We can pass a prop `lookId` or fetch from URL params
+  isAuthenticated?: boolean;
 }
 
-export const LookDetailScreen: React.FC<LookDetailScreenProps> = () => { // Changed to named export
+export const LookDetailScreen: React.FC<LookDetailScreenProps> = ({ isAuthenticated }) => { // Changed to named export
   const navigate = useNavigate();
   const { lookId } = useParams<{ lookId: string }>();
   const [showFeedbackModal, setShowFeedbackModal] = useState<boolean>(false);
@@ -33,6 +34,11 @@ export const LookDetailScreen: React.FC<LookDetailScreenProps> = () => { // Chan
   }
 
   const handleLookAction = (action: 'like' | 'dislike' | 'wear') => {
+    if (!isAuthenticated && (action === 'like' || action === 'wear')) {
+      navigate(RoutePath.Login);
+      return;
+    }
+
     if (action === 'dislike') {
       console.log(`User disliked look: ${look.name}`);
       setShowFeedbackModal(true);
