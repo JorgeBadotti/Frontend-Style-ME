@@ -31,7 +31,7 @@ describe('Layout Component', () => {
     expect(screen.getByText('Home')).toBeInTheDocument(); // BottomNavBar has "Home" link
   });
 
-  it('does not render BottomNavBar when not authenticated', () => {
+  it('renders BottomNavBar even when not authenticated on Home route', () => {
     render(
       <MemoryRouter initialEntries={[RoutePath.Home]}>
         <Layout isAuthenticated={false} onLogout={() => {}}>
@@ -40,9 +40,7 @@ describe('Layout Component', () => {
       </MemoryRouter>
     );
 
-    // "Home" text might be in content, so checking for navigation element or specific nav item
-    // But since "Home Content" also has "Home", we should be careful.
-    // However, if we search for "Closet" (another nav item), it should not be there.
-    expect(screen.queryByText('Closet')).not.toBeInTheDocument();
+    // Now BottomNavBar is visible to anonymous users on Home route
+    expect(screen.getByText('Closet')).toBeInTheDocument();
   });
 });

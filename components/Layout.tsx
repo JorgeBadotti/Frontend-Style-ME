@@ -16,7 +16,7 @@ const Layout: React.FC<LayoutProps> = ({ children, isAuthenticated, onLogout }) 
   const location = useLocation();
 
   // Determine if the bottom navigation bar should be visible
-  const showBottomNav = isAuthenticated && (
+  const showBottomNav = (
     location.pathname === RoutePath.Home ||
     location.pathname.startsWith(RoutePath.Closet.split('/')[0]) || // Includes /closet and /closet/category/:categoryName
     location.pathname === RoutePath.Profile ||

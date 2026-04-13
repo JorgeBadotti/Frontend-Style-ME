@@ -11,9 +11,10 @@ import GenUIImage from '../atoms/Image/Image'; // FIX: Changed Image to GenUIIma
 interface ShoppingBagScreenProps {
   // onFinalizeSelection?: (items: BagItem[]) => void;
   // onRemoveItem?: (itemId: string) => void;
+  isAuthenticated?: boolean;
 }
 
-const ShoppingBagScreen: React.FC<ShoppingBagScreenProps> = () => {
+const ShoppingBagScreen: React.FC<ShoppingBagScreenProps> = ({ isAuthenticated }) => {
   const navigate = useNavigate();
   const [bagItems, setBagItems] = useState<BagItem[]>(MOCK_BAG_ITEMS);
   const [showAIAdjustment, setShowAIAdjustment] = useState<boolean>(false);
@@ -29,6 +30,10 @@ const ShoppingBagScreen: React.FC<ShoppingBagScreenProps> = () => {
   };
 
   const handleFinalizeSelection = () => {
+    if (!isAuthenticated) {
+      navigate(RoutePath.Login);
+      return;
+    }
     console.log('Finalizing selection:', bagItems);
     // In a real app, this would lead to checkout process
     alert('Selection finalized!');
