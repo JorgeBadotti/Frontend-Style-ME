@@ -17,8 +17,9 @@ const WardrobeGridScreen: React.FC = () => {
 
   useEffect(() => {
     if (categoryName) {
+      const targetCategoryName = categoryName.toLowerCase();
       const category = MOCK_CLOSET_CATEGORIES.find(
-        cat => cat.name.toLowerCase() === categoryName.toLowerCase()
+        cat => cat.name.toLowerCase() === targetCategoryName
       );
       if (category) {
         setCurrentCategoryItems(category.items);
