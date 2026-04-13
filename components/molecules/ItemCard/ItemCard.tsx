@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from './ItemCard.module.css';
 import { ClothingItem } from '../../../types';
-import GenUIImage from '../../atoms/Image/Image'; // FIX: Changed Image to GenUIImage
+import GenUIImage from '../../atoms/Image/Image';
 import TextElement from '../../atoms/TextElement/TextElement';
 import Icon from '../../atoms/Icon/Icon';
 
@@ -30,7 +30,7 @@ const ItemCard: React.FC<ItemCardProps> = ({ item, isSelected, onToggleSelect, s
         </div>
       )}
       <div className={styles.imageContainer}>
-        <GenUIImage alt={item.name} src={item.imageUrl} className={styles.itemImage} objectFit="contain" /> {/* FIX: Changed Image to GenUIImage */}
+        <GenUIImage alt={item.name} src={item.imageUrl} className={styles.itemImage} objectFit="contain" />
       </div>
       <TextElement variant="small" font="accent" weight="bold" spacing="widest" className={styles.itemName}>
         {item.name}
