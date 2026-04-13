@@ -34,4 +34,9 @@ describe('Button Component', () => {
     const button = container.querySelector('button');
     expect(button).toBeInTheDocument();
   });
+
+  it('passes aria-label to button element', () => {
+    render(<Button aria-label="Test Label">Test</Button>);
+    expect(screen.getByLabelText('Test Label')).toBeInTheDocument();
+  });
 });
