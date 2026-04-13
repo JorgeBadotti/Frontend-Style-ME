@@ -7,7 +7,7 @@ import Icon from '../atoms/Icon/Icon';
 import TextElement from '../atoms/TextElement/TextElement';
 import Input from '../atoms/Input/Input';
 import Button from '../atoms/Button/Button';
-import GenUIImage from '../atoms/Image/Image'; // FIX: Changed Image to GenUIImage
+import GenUIImage from '../atoms/Image/Image';
 import SocialButton from '../molecules/SocialButton/SocialButton';
 
 interface ProfileScreenProps {
@@ -79,7 +79,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = () => {
         <div className={styles.avatarSection}>
           <div className={styles.avatarWrapper}>
             {profile.avatarUrl ? (
-              <GenUIImage src={profile.avatarUrl} alt="User Avatar" className={styles.avatarImage} /> // FIX: Changed Image to GenUIImage
+              <GenUIImage src={profile.avatarUrl} alt="User Avatar" className={styles.avatarImage} />
             ) : (
               <Icon name="person" size="xl" className={styles.defaultAvatarIcon} />
             )}
