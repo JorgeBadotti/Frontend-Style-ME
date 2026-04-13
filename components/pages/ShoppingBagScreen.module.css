@@ -58,6 +58,12 @@
     background-color: rgba(255,255,255,0.2); /* white/20 */
     backdrop-filter: blur(8px); /* backdrop-blur-md */
     color: var(--color-card-light);
+    pointer-events: auto;
+    transition: transform 0.1s ease;
+}
+
+.actionButton:active {
+    transform: scale(0.95);
 }
 
 .shoppingBagSheet {
@@ -241,6 +247,14 @@
     border-radius: var(--radius-full);
 }
 
+.loadingSpinnerWhite {
+    width: 1rem; /* 16px */
+    height: 1rem; /* 16px */
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid #ffffff;
+    border-radius: var(--radius-full);
+}
+
 .summarySection {
     margin-top: 3rem; /* mt-12 */
     text-align: center;
@@ -270,6 +284,10 @@
     text-transform: uppercase;
     box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* shadow-lg */
     margin-bottom: 2rem; /* mb-8 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .finalizeButton:active {

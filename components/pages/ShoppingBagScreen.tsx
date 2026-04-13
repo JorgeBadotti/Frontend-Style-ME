@@ -17,6 +17,7 @@ const ShoppingBagScreen: React.FC<ShoppingBagScreenProps> = () => {
   const navigate = useNavigate();
   const [bagItems, setBagItems] = useState<BagItem[]>(MOCK_BAG_ITEMS);
   const [showAIAdjustment, setShowAIAdjustment] = useState<boolean>(false);
+  const [isFinalizing, setIsFinalizing] = useState<boolean>(false);
 
   const handleRemoveItem = (itemId: string) => {
     setBagItems(prevItems => prevItems.filter(item => item.id !== itemId));
@@ -29,11 +30,18 @@ const ShoppingBagScreen: React.FC<ShoppingBagScreenProps> = () => {
   };
 
   const handleFinalizeSelection = () => {
+    if (isFinalizing) return;
+    setIsFinalizing(true);
     console.log('Finalizing selection:', bagItems);
-    // In a real app, this would lead to checkout process
-    alert('Selection finalized!');
-    // navigate to confirmation or home
-    navigate(RoutePath.Home);
+
+    // Simulate API call/processing delay
+    setTimeout(() => {
+      // In a real app, this would lead to checkout process
+      alert('Selection finalized!');
+      setIsFinalizing(false);
+      // navigate to confirmation or home
+      navigate(RoutePath.Home);
+    }, 1500);
   };
 
   const handleContinueShopping = () => {
@@ -56,10 +64,20 @@ const ShoppingBagScreen: React.FC<ShoppingBagScreenProps> = () => {
 
       {/* Top action bar, blurred from underlying content */}
       <div className={styles.topActionBar}>
-        <Button variant="iconOnly" className={styles.actionButton}>
+        <Button
+          variant="iconOnly"
+          className={styles.actionButton}
+          onClick={() => navigate(-1)}
+          aria-label="Go back"
+        >
           <Icon name="arrow_back_ios_new" />
         </Button>
-        <Button variant="iconOnly" className={styles.actionButton}>
+        <Button
+          variant="iconOnly"
+          className={styles.actionButton}
+          onClick={() => console.log('Added to favorites')}
+          aria-label="Add to favorites"
+        >
           <Icon name="favorite" />
         </Button>
       </div>
@@ -110,9 +128,16 @@ const ShoppingBagScreen: React.FC<ShoppingBagScreenProps> = () => {
             <Button
               className={styles.finalizeButton}
               onClick={handleFinalizeSelection}
-              disabled={bagItems.length === 0}
+              disabled={bagItems.length === 0 || isFinalizing}
             >
-              Finalize Selection
+              {isFinalizing ? (
+                <>
+                  <div className={`${styles.loadingSpinnerWhite} animate-spin-slow`}></div>
+                  <span>Processing...</span>
+                </>
+              ) : (
+                'Finalize Selection'
+              )}
             </Button>
             <div className={styles.continueShoppingContainer}>
               <Button variant="ghost" className={styles.continueShoppingButton} onClick={handleContinueShopping}>
