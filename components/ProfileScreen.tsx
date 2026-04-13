@@ -83,7 +83,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = () => {
             ) : (
               <Icon name="person" size="xl" className={styles.defaultAvatarIcon} />
             )}
-            <Button variant="iconOnly" className={styles.editAvatarButton} onClick={handleEditAvatar}>
+            <Button variant="iconOnly" aria-label="Edit Avatar" className={styles.editAvatarButton} onClick={handleEditAvatar}>
               <Icon name="edit" size="xs" />
             </Button>
           </div>
@@ -93,7 +93,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = () => {
           <div className={styles.gridInputs}>
             <Input
               label="Height"
-              placeholder="5'8\""
+              placeholder={'5\'8"'}
               type="text"
               id="height"
               value={profile.height}
