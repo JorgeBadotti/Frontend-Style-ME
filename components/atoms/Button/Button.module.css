@@ -153,3 +153,18 @@
 .iconRight {
   margin-left: 0.5rem;
 }
+
+.spinner {
+    animation: spin 1s linear infinite;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.loading {
+    cursor: wait;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

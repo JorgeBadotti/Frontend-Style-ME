@@ -9,6 +9,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   icon?: string; // Material Symbols icon name
   iconPosition?: 'left' | 'right';
   className?: string;
+  isLoading?: boolean;
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -17,19 +18,33 @@ const Button: React.FC<ButtonProps> = ({
   icon,
   iconPosition = 'left',
   className,
+  isLoading = false,
+  disabled,
   ...props
 }) => {
   const buttonClasses = [
     styles.button,
     styles[variant],
     className,
+    isLoading ? styles.loading : '',
   ].filter(Boolean).join(' ');
 
   return (
-    <button className={buttonClasses} {...props}>
-      {icon && iconPosition === 'left' && <Icon name={icon} className={children ? styles.iconLeft : ''} />}
-      {children}
-      {icon && iconPosition === 'right' && <Icon name={icon} className={children ? styles.iconRight : ''} />}
+    <button
+      className={buttonClasses}
+      disabled={disabled || isLoading}
+      aria-busy={isLoading}
+      {...props}
+    >
+      {isLoading ? (
+        <Icon name="progress_activity" className={styles.spinner} />
+      ) : (
+        <>
+          {icon && iconPosition === 'left' && <Icon name={icon} className={children ? styles.iconLeft : ''} />}
+          {children}
+          {icon && iconPosition === 'right' && <Icon name={icon} className={children ? styles.iconRight : ''} />}
+        </>
+      )}
     </button>
   );
 };
