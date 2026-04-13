@@ -4,7 +4,7 @@ import { MOCK_WEATHER_INFO, MOCK_LOOK_SUGGESTION, RoutePath } from '../../consta
 import styles from './MyMomentsScreen.module.css';
 import Icon from '../atoms/Icon/Icon';
 import TextElement from '../atoms/TextElement/TextElement';
-import GenUIImage from '../atoms/Image/Image'; // FIX: Changed Image to GenUIImage
+import GenUIImage from '../atoms/Image/Image';
 import Button from '../atoms/Button/Button';
 import LookCard from '../molecules/LookCard/LookCard';
 import WeatherDisplay from '../molecules/WeatherDisplay/WeatherDisplay';
@@ -20,7 +20,7 @@ const MyMomentsScreen: React.FC = () => {
     <div className={`${styles.myMomentsScreen} animate-fade-in`}>
       {/* Background Image (fixed to top part of the screen) */}
       <div className={styles.backgroundImageContainer}>
-        <GenUIImage // FIX: Changed Image to GenUIImage
+        <GenUIImage
           alt="Minimalist Wardrobe"
           src="https://lh3.googleusercontent.com/aida-public/AB6AXuCltnMpvuznHnzsZyT25M7ZRB37PzP6c3N3G-aOqCClIJB9gN6qGqX5rN362zclRU_GJjegf4Y9d0ODwVGpRwO7lKjz0VCCkucpbVz2YFjPDF_vxz--UHvhQIcSUOkqiptCoCn7e2Pop6vcrfspA6dj6x-arN7gCIyINZ5IOKqDRHGJFVwoaEkXWls49xmBnlftxG8UE-i3LwZJuuYaGFN-Ansc56maJVIDMBZAWuw4mA2qbgtFu0ObKtmH0ZB603NnkwCP5wIpQGKa"
           className={styles.backgroundImage}

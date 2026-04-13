@@ -6,7 +6,7 @@ import styles from './WardrobeGridScreen.module.css';
 import Icon from '../atoms/Icon/Icon';
 import TextElement from '../atoms/TextElement/TextElement';
 import Button from '../atoms/Button/Button';
-import GenUIImage from '../atoms/Image/Image'; // FIX: Changed Image to GenUIImage
+import GenUIImage from '../atoms/Image/Image';
 import ItemCard from '../molecules/ItemCard/ItemCard';
 
 const WardrobeGridScreen: React.FC = () => {
@@ -113,7 +113,7 @@ const WardrobeGridScreen: React.FC = () => {
             <div className={styles.selectedItemsPreview}>
               {Array.from(selectedItems.values()).slice(0, 3).map((item) => (
                 <div key={item.id} className={styles.previewItem}>
-                  <GenUIImage alt="Thumb" src={item.imageUrl} className={styles.previewImage} objectFit="contain" /> {/* FIX: Changed Image to GenUIImage */}
+                  <GenUIImage alt="Thumb" src={item.imageUrl} className={styles.previewImage} objectFit="contain" />
                 </div>
               ))}
               {selectedItems.size > 3 && (

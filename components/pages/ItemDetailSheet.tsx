@@ -5,7 +5,7 @@ import styles from './ItemDetailSheet.module.css';
 import Icon from '../atoms/Icon/Icon';
 import TextElement from '../atoms/TextElement/TextElement';
 import Button from '../atoms/Button/Button';
-import GenUIImage from '../atoms/Image/Image'; // FIX: Changed Image to GenUIImage
+import GenUIImage from '../atoms/Image/Image';
 
 interface ItemDetailSheetProps {
   // We can add a prop for `onAddToLook` if this component is used in a context
@@ -47,7 +47,7 @@ const ItemDetailSheet: React.FC<ItemDetailSheetProps> = () => {
 
       {/* Item Image in Background */}
       <div className={styles.backgroundImage}>
-        <GenUIImage // FIX: Changed Image to GenUIImage
+        <GenUIImage
           alt="High Fashion Editorial"
           src={item.imageUrl}
           className={styles.backgroundImageActual}

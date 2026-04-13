@@ -6,7 +6,7 @@ import styles from './ShoppingBagScreen.module.css';
 import Icon from '../atoms/Icon/Icon';
 import TextElement from '../atoms/TextElement/TextElement';
 import Button from '../atoms/Button/Button';
-import GenUIImage from '../atoms/Image/Image'; // FIX: Changed Image to GenUIImage
+import GenUIImage from '../atoms/Image/Image';
 
 interface ShoppingBagScreenProps {
   // onFinalizeSelection?: (items: BagItem[]) => void;
@@ -45,7 +45,7 @@ const ShoppingBagScreen: React.FC<ShoppingBagScreenProps> = () => {
     <div className={`${styles.shoppingBagScreen} animate-fade-in`}>
       {/* Background Image (simulated from a previous screen) */}
       <div className={styles.backgroundImageContainer}>
-        <GenUIImage // FIX: Changed Image to GenUIImage
+        <GenUIImage
           alt="High Fashion Outfit"
           src="https://lh3.googleusercontent.com/aida-public/AB6AXuCltnMpvuznHnzsZyT25M7ZRB37PzP6c3N3G-aOqCClIJB9gN6qGqX5rN362zclRU_GJjegf4Y9d0ODwVGpRwO7lKjz0VCCkucpbVz2YFjPDF_vxz--UHvhQIcSUOkqiptCoCn7e2Pop6vcrfspA6dj6x-arN7gCIyINZ5IOKqDRHGJFVwoaEkXWls49xmBnlftxG8UE-i3LwZJuuYaGFN-Ansc56maJVIDMBZAWuw4mA2qbgtFu0ObKtmH0ZB603NnkwCP5wIpQGKa"
           className={styles.backgroundImage}
@@ -79,7 +79,7 @@ const ShoppingBagScreen: React.FC<ShoppingBagScreenProps> = () => {
             {bagItems.map(item => (
               <div key={item.id} className={styles.bagItem}>
                 <div className={styles.itemImageContainer}>
-                  <GenUIImage alt={item.name} src={item.imageUrl} className={styles.itemImage} objectFit="contain" /> {/* FIX: Changed Image to GenUIImage */}
+                  <GenUIImage alt={item.name} src={item.imageUrl} className={styles.itemImage} objectFit="contain" />
                 </div>
                 <div className={styles.itemDetails}>
                   <TextElement variant="p" weight="medium" className={styles.itemName}>{item.name}</TextElement>

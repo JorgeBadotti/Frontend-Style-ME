@@ -4,7 +4,7 @@ import { RoutePath } from '../../constants';
 import styles from './WelcomeScreen.module.css';
 import Icon from '../atoms/Icon/Icon';
 import TextElement from '../atoms/TextElement/TextElement';
-import GenUIImage from '../atoms/Image/Image'; // FIX: Changed Image to GenUIImage
+import GenUIImage from '../atoms/Image/Image';
 import Button from '../atoms/Button/Button';
 
 const WelcomeScreen: React.FC = () => {
@@ -42,7 +42,7 @@ const WelcomeScreen: React.FC = () => {
 
           <Button variant="ghost" className={styles.navLinkCard} onClick={() => handleJourneySelect(RoutePath.Login)}>
             <div className={styles.avatarWrapper}>
-              <GenUIImage // FIX: Changed Image to GenUIImage
+              <GenUIImage
                 alt="Consumidor Elegante"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm4gefef3AxLHDGqtRt4bw5OkwXYP_q6Obl4e1PfETaq335oUyQ5EyyN4qAAZDxzyizNlPRwawobnjvw6ohmgobmvph9kst_zdyjo8q0id2anrhjjdvzzucry4l9miipagci_lyga9m4zkg6izsbnmgem_fvu_0l9ovrnyelmyxgdtu7xgadpsgxgi_yhwbq3zdorp_clv-ohfp4orkxxv_m3k6gvvezbmu-wiqc9r2jn0vfilpyah1jevzxia6dhfrj2y9s-fypi_zne_n4k9yeidlran-zb_lz46himdac_f6kyn6"
                 className={styles.avatarImage}
@@ -62,7 +62,7 @@ const WelcomeScreen: React.FC = () => {
 
           <Button variant="ghost" className={styles.navLinkCard} onClick={() => handleJourneySelect(RoutePath.Login)}>
             <div className={styles.avatarWrapper}>
-              <GenUIImage // FIX: Changed Image to GenUIImage
+              <GenUIImage
                 alt="Stylist Profissional"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuAA_hUOTJyMi78_MY6D-l_PGGsTFlDdlIljKN930CJHS9fPsC7ZoY5jRKTCKCvFrTmIb4SvlBSb93QOegJIYMuG8n6elmVZE09_87qdYN9G16r8xnG0YEjmey1q9S74GezbgRsZzJ5JknZNyKuRnlcfGM0cY_lRSAI7iEnk-RrTJuDKnGE6N7F57Z0JQxe8ydEA0LEIhOKTQtOCrDcOFuBKHhrKdUssYOzGLuJW82hgm2_4GerDXKe2YFq-tQAtpnbLaBTxE70UJN"
                 className={styles.avatarImage}
@@ -82,7 +82,7 @@ const WelcomeScreen: React.FC = () => {
 
           <Button variant="ghost" className={styles.navLinkCard} onClick={() => handleJourneySelect(RoutePath.Login)}>
             <div className={styles.avatarWrapper}>
-              <GenUIImage // FIX: Changed Image to GenUIImage
+              <GenUIImage
                 alt="Boutique de Luxo"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeD69HC5_3MMzbmWRFkm_-EkfqT4_rxFoy6lnkB1wkxY93BueKn9XX-oQzpjmR4zceSuv3Cp311mlMaPMXuLKtB3N49vm1cERm0IYBW2nCyr7Fb345JjCWmMbsSmOw4W6P7CRY-rOSji9BSAaZ-3q8ZQg-2ipHmL-z0qHM6PWVH50HWUFeTu9h5IpvdxcwGXqalFZYYDero2O65A2AkdCbTI811bolmqilZsvm_c6YpDJ0hzgtzIZnPWNKHeS58dk54B-yKX8hMF1W"
                 className={styles.avatarImage}
