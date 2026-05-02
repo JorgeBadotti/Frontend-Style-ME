@@ -19,7 +19,7 @@ const Icon: React.FC<IconProps> = ({ name, filled = false, className, size = 'md
   ].filter(Boolean).join(' ');
 
   return (
-    <span className={iconClasses} {...props}>
+    <span className={iconClasses} aria-hidden="true" {...props}>
       {name}
     </span>
   );
