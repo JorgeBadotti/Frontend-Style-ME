@@ -56,10 +56,10 @@ const ShoppingBagScreen: React.FC<ShoppingBagScreenProps> = () => {
 
       {/* Top action bar, blurred from underlying content */}
       <div className={styles.topActionBar}>
-        <Button variant="iconOnly" className={styles.actionButton}>
+        <Button aria-label="Go back" variant="iconOnly" className={styles.actionButton}>
           <Icon name="arrow_back_ios_new" />
         </Button>
-        <Button variant="iconOnly" className={styles.actionButton}>
+        <Button aria-label="Favorites" variant="iconOnly" className={styles.actionButton}>
           <Icon name="favorite" />
         </Button>
       </div>
