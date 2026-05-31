@@ -83,7 +83,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = () => {
             ) : (
               <Icon name="person" size="xl" className={styles.defaultAvatarIcon} />
             )}
-            <Button variant="iconOnly" className={styles.editAvatarButton} onClick={handleEditAvatar}>
+            <Button variant="iconOnly" aria-label="Edit avatar" className={styles.editAvatarButton} onClick={handleEditAvatar}>
               <Icon name="edit" size="xs" />
             </Button>
           </div>
