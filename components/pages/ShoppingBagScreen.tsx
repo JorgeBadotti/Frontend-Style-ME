@@ -85,7 +85,7 @@ const ShoppingBagScreen: React.FC<ShoppingBagScreenProps> = () => {
                   <TextElement variant="p" weight="medium" className={styles.itemName}>{item.name}</TextElement>
                   <TextElement variant="p" className={styles.itemPrice}>${item.price.toFixed(2)}</TextElement>
                 </div>
-                <Button variant="ghost" className={styles.removeItemButton} onClick={() => handleRemoveItem(item.id)}>
+                <Button aria-label={`Remove ${item.name} from bag`} variant="ghost" className={styles.removeItemButton} onClick={() => handleRemoveItem(item.id)}>
                   <Icon name="cancel" className={styles.removeIcon} />
                   <TextElement variant="small" font="accent" weight="bold" spacing="widest" className={styles.removeText}>Remove</TextElement>
                 </Button>
