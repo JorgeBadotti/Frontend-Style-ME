@@ -79,7 +79,7 @@ const ShoppingBagScreen: React.FC<ShoppingBagScreenProps> = () => {
                   <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{item.name}</p>
                   <p className="text-sm text-slate-500">${item.price.toFixed(2)}</p>
                 </div>
-                <button className="flex flex-col items-center gap-0.5 group" onClick={() => handleRemoveItem(item.id)}>
+                <button aria-label={`Remove ${item.name} from bag`} className="flex flex-col items-center gap-0.5 group" onClick={() => handleRemoveItem(item.id)}>
                   <span className="material-symbols-outlined text-slate-400 group-hover:text-red-alert text-xl">cancel</span>
                   <span className="text-[8px] font-accent font-bold tracking-widest text-slate-400 uppercase">Remove</span>
                 </button>
