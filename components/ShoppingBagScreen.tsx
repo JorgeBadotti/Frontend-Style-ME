@@ -50,10 +50,19 @@ const ShoppingBagScreen: React.FC<ShoppingBagScreenProps> = () => {
 
       {/* Top action bar, blurred from underlying content */}
       <div className="absolute top-16 left-6 right-6 flex justify-between items-center z-10 opacity-50 pointer-events-none">
-        <button className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+        <button
+          className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white"
+          aria-label="Go back"
+          onClick={() => navigate(-1)}
+          style={{ pointerEvents: 'auto' }}
+        >
           <span className="material-symbols-outlined">arrow_back_ios_new</span>
         </button>
-        <button className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+        <button
+          className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white"
+          aria-label="Favorites"
+          style={{ pointerEvents: 'auto' }}
+        >
           <span className="material-symbols-outlined">favorite</span>
         </button>
       </div>
