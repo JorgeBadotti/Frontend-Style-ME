@@ -56,10 +56,21 @@ const ShoppingBagScreen: React.FC<ShoppingBagScreenProps> = () => {
 
       {/* Top action bar, blurred from underlying content */}
       <div className={styles.topActionBar}>
-        <Button variant="iconOnly" className={styles.actionButton}>
+        <Button
+          variant="iconOnly"
+          className={styles.actionButton}
+          onClick={() => navigate(-1)}
+          aria-label="Go back"
+          style={{ pointerEvents: 'auto' }}
+        >
           <Icon name="arrow_back_ios_new" />
         </Button>
-        <Button variant="iconOnly" className={styles.actionButton}>
+        <Button
+          variant="iconOnly"
+          className={styles.actionButton}
+          aria-label="Add to favorites"
+          style={{ pointerEvents: 'auto' }}
+        >
           <Icon name="favorite" />
         </Button>
       </div>
@@ -85,7 +96,12 @@ const ShoppingBagScreen: React.FC<ShoppingBagScreenProps> = () => {
                   <TextElement variant="p" weight="medium" className={styles.itemName}>{item.name}</TextElement>
                   <TextElement variant="p" className={styles.itemPrice}>${item.price.toFixed(2)}</TextElement>
                 </div>
-                <Button variant="ghost" className={styles.removeItemButton} onClick={() => handleRemoveItem(item.id)}>
+                <Button
+                  variant="ghost"
+                  className={styles.removeItemButton}
+                  onClick={() => handleRemoveItem(item.id)}
+                  aria-label={`Remove ${item.name} from bag`}
+                >
                   <Icon name="cancel" className={styles.removeIcon} />
                   <TextElement variant="small" font="accent" weight="bold" spacing="widest" className={styles.removeText}>Remove</TextElement>
                 </Button>
