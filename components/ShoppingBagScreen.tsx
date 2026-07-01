@@ -50,10 +50,10 @@ const ShoppingBagScreen: React.FC<ShoppingBagScreenProps> = () => {
 
       {/* Top action bar, blurred from underlying content */}
       <div className="absolute top-16 left-6 right-6 flex justify-between items-center z-10 opacity-50 pointer-events-none">
-        <button className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+        <button className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white" aria-label="Go back">
           <span className="material-symbols-outlined">arrow_back_ios_new</span>
         </button>
-        <button className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+        <button className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white" aria-label="Favorites">
           <span className="material-symbols-outlined">favorite</span>
         </button>
       </div>
@@ -79,7 +79,7 @@ const ShoppingBagScreen: React.FC<ShoppingBagScreenProps> = () => {
                   <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{item.name}</p>
                   <p className="text-sm text-slate-500">${item.price.toFixed(2)}</p>
                 </div>
-                <button className="flex flex-col items-center gap-0.5 group" onClick={() => handleRemoveItem(item.id)}>
+                <button className="flex flex-col items-center gap-0.5 group" onClick={() => handleRemoveItem(item.id)} aria-label={`Remove ${item.name} from bag`}>
                   <span className="material-symbols-outlined text-slate-400 group-hover:text-red-alert text-xl">cancel</span>
                   <span className="text-[8px] font-accent font-bold tracking-widest text-slate-400 uppercase">Remove</span>
                 </button>
